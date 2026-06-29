@@ -1,0 +1,106 @@
+{
+  "name": "so101-arm",
+  "version": "0.1.0",
+  "author": "dorarobotics",
+  "description": "Control SO101 6-DOF robotic arm and USB camera. Supports joint read/write, gripper control, camera capture and colored block detection.",
+  "timeout_secs": 60,
+  "requires_network": false,
+  "tools": [
+    {
+      "name": "read_joints",
+      "description": "Read current joint angles (degrees) and gripper position (0-100) from the SO101 arm. Returns all 6 motor positions.",
+      "input_schema": {"type": "object", "properties": {}}
+    },
+    {
+      "name": "move_to",
+      "description": "Move the arm to specified joint angles. Joints: shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll (degrees), gripper (0=closed, 70=open). Unspecified joints keep current position.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "joints": {
+            "type": "object",
+            "description": "Target joint positions.",
+            "properties": {
+              "shoulder_pan": {"type": "number"},
+              "shoulder_lift": {"type": "number"},
+              "elbow_flex": {"type": "number"},
+              "wrist_flex": {"type": "number"},
+              "wrist_roll": {"type": "number"},
+              "gripper": {"type": "number"}
+            }
+          }
+        },
+        "required": ["joints"]
+      }
+    },
+    {
+      "name": "gripper",
+      "description": "Open or close the gripper.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "action": {"type": "string", "enum": ["open", "close"]}
+        },
+        "required": ["action"]
+      }
+    },
+    {
+      "name": "move_home",
+      "description": "Move the arm to the predefined home position (safe neutral pose, ready for grasping).",
+      "input_schema": {"type": "object", "properties": {}}
+    },
+    {
+      "name": "capture_frame",
+      "description": "Capture a single frame from the USB camera and return as base64-encoded JPEG.",
+      "input_schema": {"type": "object", "properties": {}}
+    },
+    {
+      "name": "detect_blocks",
+      "description": "Capture a frame and detect colored blocks (red, green, blue, yellow). Returns each block's color and pixel position (cx, cy, width, height). Optionally filter by color.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "colors": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["red", "green", "blue", "yellow", "black"]}
+          }
+        }
+      }
+    },
+    {
+      "name": "estop",
+      "description": "Emergency stop: immediately disable torque on all motors. Arm will go limp. Use move_home to recover.",
+      "input_schema": {"type": "object", "properties": {}}
+    },
+    {
+      "name": "preview_camera",
+      "description": "Open a live camera preview window with real-time block detection overlay. Blocks are highlighted with colored boxes and labels. Press 'q' or close the window to stop. Call stop_preview to close programmatically.",
+      "input_schema": {"type": "object", "properties": {}}
+    },
+    {
+      "name": "stop_preview",
+      "description": "Close the camera preview window if it is currently open.",
+      "input_schema": {"type": "object", "properties": {}}
+    },
+    {
+      "name": "calibrate_point",
+      "description": "Record a calibration point: detect the largest block of specified color, capture its pixel position, and record the current arm joint angles. Run this with the arm manually positioned at the block. Need at least 2 points before grasping.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "color": {"type": "string", "enum": ["red", "green", "blue", "yellow", "black"]}
+        }
+      }
+    },
+    {
+      "name": "grasp_block",
+      "description": "Autonomously pick up a block of the given color. Uses calibration points for pixel-to-joint mapping. Sequence: approach above block → open gripper → descend → close gripper → lift → move to drop position → release.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "color": {"type": "string", "enum": ["red", "green", "blue", "yellow", "black"], "default": "yellow"}
+        }
+      }
+    }
+  ]
+}

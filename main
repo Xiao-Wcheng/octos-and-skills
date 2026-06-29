@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+MISSING=""
+python3 -c "import serial" 2>/dev/null || MISSING="$MISSING pyserial"
+python3 -c "import cv2" 2>/dev/null || MISSING="$MISSING opencv-python"
+python3 -c "import numpy" 2>/dev/null || MISSING="$MISSING numpy"
+python3 -c "import deepdiff" 2>/dev/null || MISSING="$MISSING deepdiff"
+
+if [[ -n "$MISSING" ]]; then
+    printf '{"output":"Missing Python packages:%s. Run: pip3 install%s","success":false}\n' "$MISSING" "$MISSING"
+    exit 0
+fi
+
+exec python3 "$SCRIPT_DIR/bridge/so101_bridge.py" "$@"

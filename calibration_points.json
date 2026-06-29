@@ -1,0 +1,94 @@
+{
+  "points": [
+    {
+      "pixel": {
+        "cx": 362,
+        "cy": 217,
+        "color": "yellow"
+      },
+      "joints": {
+        "shoulder_pan": -3.69,
+        "shoulder_lift": 16.35,
+        "elbow_flex": 20.62,
+        "wrist_flex": 61.27,
+        "wrist_roll": -2.86,
+        "gripper": 3.71
+      }
+    },
+    {
+      "pixel": {
+        "cx": 245,
+        "cy": 235,
+        "color": "yellow"
+      },
+      "joints": {
+        "shoulder_pan": 14.51,
+        "shoulder_lift": 17.32,
+        "elbow_flex": 21.05,
+        "wrist_flex": 60.92,
+        "wrist_roll": -2.33,
+        "gripper": 3.78
+      }
+    },
+    {
+      "pixel": {
+        "cx": 453,
+        "cy": 204,
+        "color": "yellow"
+      },
+      "joints": {
+        "shoulder_pan": -14.51,
+        "shoulder_lift": 26.55,
+        "elbow_flex": 12.79,
+        "wrist_flex": 64.44,
+        "wrist_roll": -2.77,
+        "gripper": 3.91
+      }
+    },
+    {
+      "pixel": {
+        "cx": 178,
+        "cy": 314,
+        "color": "yellow"
+      },
+      "joints": {
+        "shoulder_pan": 24.44,
+        "shoulder_lift": 27.43,
+        "elbow_flex": 15.6,
+        "wrist_flex": 55.82,
+        "wrist_roll": -2.51,
+        "gripper": 4.05
+      }
+    },
+    {
+      "pixel": {
+        "cx": 341,
+        "cy": 260,
+        "color": "yellow"
+      },
+      "joints": {
+        "shoulder_pan": 0.35,
+        "shoulder_lift": 8.79,
+        "elbow_flex": 30.37,
+        "wrist_flex": 51.16,
+        "wrist_roll": -3.03,
+        "gripper": 4.18
+      }
+    },
+    {
+      "pixel": {
+        "cx": 509,
+        "cy": 236,
+        "color": "yellow"
+      },
+      "joints": {
+        "shoulder_pan": -24.53,
+        "shoulder_lift": 11.25,
+        "elbow_flex": 28.26,
+        "wrist_flex": 54.51,
+        "wrist_roll": -3.12,
+        "gripper": 4.45
+      }
+    }
+  ]
+}
